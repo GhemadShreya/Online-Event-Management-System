@@ -1,0 +1,833 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║         ANDROID EVENT MANAGEMENT APP - API INTEGRATION GUIDE                   ║
+║              Flask Backend API Endpoints & Retrofit Implementation              ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                           BASE CONFIGURATION
+═══════════════════════════════════════════════════════════════════════════════════
+
+File: Constants.kt
+Location: app/src/main/java/com/eventmanagement/utils/Constants.kt
+
+Current Configuration:
+  BASE_URL = "http://192.168.1.100:5000"
+  
+⚠️  IMPORTANT: Update this URL based on your Flask server location:
+  
+  For Local Development (localhost):
+    BASE_URL = "http://10.0.2.2:5000"  [Android Emulator to host machine]
+    
+  For Physical Device on Same Network:
+    BASE_URL = "http://192.168.1.100:5000"  [Replace with Flask server IP]
+    
+  For Production Server:
+    BASE_URL = "https://yourdomain.com"  [Use HTTPS]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                        RETROFIT CLIENT CONFIGURATION
+═══════════════════════════════════════════════════════════════════════════════════
+
+File: RetrofitClient.kt
+Location: app/src/main/java/com/eventmanagement/api/RetrofitClient.kt
+
+Configuration Details:
+  
+  Base Settings:
+    • Base URL: From Constants.BASE_URL
+    • Converter Factory: Gson (JSON serialization)
+    • HTTP Client: OkHttp3
+    • Logging Level: BODY (full request/response logging)
+    
+  Timeout Settings:
+    • Connection Timeout: 30 seconds
+    • Read Timeout: 30 seconds
+    • Write Timeout: 30 seconds
+    
+  Logging Interceptor:
+    • Logs all HTTP requests/responses
+    • Shows headers and body
+    • Only enabled in DEBUG builds
+    
+  HTTP Headers:
+    • Content-Type: application/json
+    • Accept: application/json
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                        API ENDPOINTS & METHODS
+═══════════════════════════════════════════════════════════════════════════════════
+
+File: ApiService.kt
+Location: app/src/main/java/com/eventmanagement/api/ApiService.kt
+
+Total Endpoints: 14
+
+────────────────────────────────────────────────────────────────────────────────────
+1. AUTHENTICATION & USER MANAGEMENT
+────────────────────────────────────────────────────────────────────────────────────
+
+  1.1 USER LOGIN
+  ──────────────
+  Endpoint:    POST /login
+  Request:     LoginRequest {
+                 email: "test@example.com",
+                 password: "demo123"
+               }
+  Response:    LoginResponse {
+                 id: 1,
+                 name: "John Doe",
+                 email: "test@example.com",
+                 role: "user"
+               }
+  Status Codes:
+    ✓ 200 OK - Login successful
+    ✗ 401 Unauthorized - Invalid credentials
+    ✗ 400 Bad Request - Missing fields
+  
+  Usage in App:
+    - Called from LoginActivity
+    - Validated in AuthViewModel
+    - Session saved to SharedPreferences
+    - Navigate to MainActivity on success
+
+
+  1.2 USER REGISTRATION
+  ─────────────────────
+  Endpoint:    POST /register
+  Request:     RegisterRequest {
+                 name: "Jane Smith",
+                 email: "jane@example.com",
+                 password: "securepass123"
+               }
+  Response:    RegisterResponse {
+                 id: 2,
+                 name: "Jane Smith",
+                 email: "jane@example.com",
+                 role: "user"
+               }
+  Status Codes:
+    ✓ 201 Created - Registration successful
+    ✗ 409 Conflict - Email already exists
+    ✗ 400 Bad Request - Invalid data
+    
+  Usage in App:
+    - Called from RegisterActivity
+    - Form validation performed client-side
+    - On success, auto-login user
+    - Redirect to MainActivity
+
+
+  1.3 GET USER PROFILE
+  ────────────────────
+  Endpoint:    GET /user/<user_id>
+  Auth:        Required (Session cookie)
+  Response:    User {
+                 id: 1,
+                 name: "John Doe",
+                 email: "test@example.com",
+                 role: "user",
+                 created_at: "2024-01-10T10:00:00"
+               }
+  Status Codes:
+    ✓ 200 OK - User data retrieved
+    ✗ 401 Unauthorized - Not authenticated
+    ✗ 404 Not Found - User doesn't exist
+    
+  Usage in App:
+    - Called when ProfileFragment loads
+    - Display in ProfileFragment
+    - Update in SharedPreferences
+
+
+  1.4 UPDATE USER PROFILE
+  ───────────────────────
+  Endpoint:    PATCH /user/<user_id>
+  Auth:        Required
+  Request:     User {
+                 name: "John Smith",
+                 email: "john.smith@example.com"
+               }
+  Response:    User (updated data)
+  Status Codes:
+    ✓ 200 OK - Profile updated
+    ✗ 400 Bad Request - Invalid data
+    ✗ 401 Unauthorized - Not authenticated
+    
+  Usage in App:
+    - Called from UserProfileActivity (edit screen)
+    - Update SharedPreferences after success
+    - Show success toast
+
+
+  1.5 DELETE USER ACCOUNT
+  ───────────────────────
+  Endpoint:    DELETE /user/<user_id>
+  Auth:        Required
+  Response:    { message: "User deleted successfully" }
+  Status Codes:
+    ✓ 204 No Content - Deletion successful
+    ✗ 401 Unauthorized - Not authenticated
+    ✗ 403 Forbidden - Cannot delete admin account
+    
+  Usage in App:
+    - Called from account settings
+    - Clear session and logout
+    - Redirect to LoginActivity
+
+
+────────────────────────────────────────────────────────────────────────────────────
+2. EVENT MANAGEMENT ENDPOINTS
+────────────────────────────────────────────────────────────────────────────────────
+
+  2.1 GET ALL EVENTS
+  ──────────────────
+  Endpoint:    GET /events
+  Auth:        Not required
+  Query Params:
+    • page: (optional, default 1)
+    • limit: (optional, default 10)
+  Response:    EventResponse {
+                 events: [
+                   {
+                     id: 1,
+                     title: "Flutter Workshop",
+                     description: "Learn Flutter...",
+                     date: "2024-04-15",
+                     venue: "Tech Hub, Bangalore",
+                     fees: 499,
+                     total_seats: 50,
+                     available_seats: 45,
+                     registrations_count: 5
+                   },
+                   ...
+                 ],
+                 total: 12,
+                 pages: 2
+               }
+  Status Codes:
+    ✓ 200 OK - Events retrieved
+    ✗ 500 Server Error - Database issue
+    
+  Usage in App:
+    - Called from EventsFragment on load
+    - RecyclerView populated with EventsAdapter
+    - Implements pagination
+
+
+  2.2 GET SINGLE EVENT DETAILS
+  ─────────────────────────────
+  Endpoint:    GET /event/<event_id>
+  Auth:        Not required
+  Response:    Event {
+                 id: 1,
+                 title: "Flutter Workshop",
+                 description: "Learn Flutter development...",
+                 date: "2024-04-15",
+                 venue: "Tech Hub, Bangalore",
+                 fees: 499,
+                 total_seats: 50,
+                 available_seats: 45,
+                 registrations_count: 5,
+                 created_by: 2,
+                 created_at: "2024-03-01T10:00:00"
+               }
+  Status Codes:
+    ✓ 200 OK - Event found
+    ✗ 404 Not Found - Event doesn't exist
+    
+  Usage in App:
+    - Called from EventsFragment when user taps event
+    - Launch EventDetailActivity
+    - Display full event information
+
+
+  2.3 CREATE EVENT (ADMIN ONLY)
+  ──────────────────────────────
+  Endpoint:    POST /event
+  Auth:        Required, Admin role
+  Request:     CreateEventRequest {
+                 title: "Kotlin Advanced",
+                 description: "Advanced Kotlin concepts...",
+                 date: "2024-06-15",
+                 venue: "Tech Hub, Bangalore",
+                 fees: 799,
+                 total_seats: 60
+               }
+  Response:    CreateEventResponse {
+                 id: 13,
+                 title: "Kotlin Advanced",
+                 message: "Event created successfully"
+               }
+  Status Codes:
+    ✓ 201 Created - Event created
+    ✗ 400 Bad Request - Invalid data
+    ✗ 401 Unauthorized - Not authenticated
+    ✗ 403 Forbidden - Not admin
+    
+  Usage in App:
+    - Called from CreateEventActivity
+    - Admin role verified in MainActivity checkRoleAndShowAdminMenu()
+    - Show success message
+    - Redirect to EventsFragment
+
+
+  2.4 EDIT EVENT (ADMIN ONLY)
+  ────────────────────────────
+  Endpoint:    PUT /event/<event_id>
+  Auth:        Required, Admin role
+  Request:     Event (same as create)
+  Response:    Event (updated data)
+  Status Codes:
+    ✓ 200 OK - Event updated
+    ✗ 404 Not Found - Event doesn't exist
+    ✗ 403 Forbidden - Not admin
+    
+  Usage in App:
+    - Called from edit event screen (if implemented)
+    - Update event details
+    - Navigate back to event list
+
+
+  2.5 DELETE EVENT (ADMIN ONLY)
+  ──────────────────────────────
+  Endpoint:    DELETE /event/<event_id>
+  Auth:        Required, Admin role
+  Response:    { message: "Event deleted successfully" }
+  Status Codes:
+    ✓ 204 No Content - Event deleted
+    ✗ 404 Not Found - Event doesn't exist
+    ✗ 403 Forbidden - Not admin
+    
+  Usage in App:
+    - Called from event management screen
+    - Confirmation dialog before deletion
+    - Refresh event list
+
+
+────────────────────────────────────────────────────────────────────────────────────
+3. REGISTRATION MANAGEMENT
+────────────────────────────────────────────────────────────────────────────────────
+
+  3.1 REGISTER FOR EVENT
+  ──────────────────────
+  Endpoint:    POST /register
+  Auth:        Required
+  Request:     RegisterEventRequest {
+                 event_id: 1
+               }
+  Response:    RegisterEventResponse {
+                 id: 10,
+                 user_id: 1,
+                 event_id: 1,
+                 registered_at: "2024-03-20T14:30:00"
+               }
+  Status Codes:
+    ✓ 201 Created - Registration successful
+    ✗ 409 Conflict - Already registered
+    ✗ 400 Bad Request - Event full or invalid
+    ✗ 401 Unauthorized - Not authenticated
+    
+  Usage in App:
+    - Called from EventDetailActivity register button
+    - Validation: Check available seats before API call
+    - Update seats count in UI
+    - Show success toast
+
+
+  3.2 GET MY REGISTRATIONS
+  ────────────────────────
+  Endpoint:    GET /my-registrations
+  Auth:        Required
+  Response:    RegistrationList {
+                 registrations: [
+                   {
+                     id: 10,
+                     event_id: 1,
+                     event_title: "Flutter Workshop",
+                     event_date: "2024-04-15",
+                     venue: "Tech Hub, Bangalore",
+                     fees: 499,
+                     registered_at: "2024-03-20T14:30:00"
+                   },
+                   ...
+                 ],
+                 total: 3
+               }
+  Status Codes:
+    ✓ 200 OK - Registrations retrieved
+    ✗ 401 Unauthorized - Not authenticated
+    
+  Usage in App:
+    - Called from RegistrationsFragment on load
+    - Display user's registered events
+    - Enable cancellation of registrations
+
+
+  3.3 CANCEL REGISTRATION
+  ───────────────────────
+  Endpoint:    DELETE /registration/<registration_id>
+  Auth:        Required
+  Response:    { message: "Registration cancelled successfully" }
+  Status Codes:
+    ✓ 204 No Content - Cancellation successful
+    ✗ 404 Not Found - Registration doesn't exist
+    ✗ 401 Unauthorized - Not authenticated
+    
+  Usage in App:
+    - Called from RegistrationsFragment cancel button
+    - Confirmation dialog shown first
+    - Refresh registrations list on success
+
+
+  3.4 GET EVENT ATTENDEES (ADMIN)
+  ───────────────────────────────
+  Endpoint:    GET /event/<event_id>/attendees
+  Auth:        Required, Admin role
+  Response:    AttendeeList {
+                 attendees: [
+                   {
+                     id: 1,
+                     name: "John Doe",
+                     email: "john@example.com",
+                     registered_at: "2024-03-20"
+                   },
+                   ...
+                 ],
+                 total: 5
+               }
+  Status Codes:
+    ✓ 200 OK - Attendees retrieved
+    ✗ 403 Forbidden - Not admin
+    
+  Usage in App:
+    - Called from admin event management
+    - View who registered for event
+    - Export attendee list (optional)
+
+
+────────────────────────────────────────────────────────────────────────────────────
+4. ADMIN ANALYTICS ENDPOINTS
+────────────────────────────────────────────────────────────────────────────────────
+
+  4.1 GET DASHBOARD STATISTICS (ADMIN)
+  ────────────────────────────────────
+  Endpoint:    GET /admin/stats
+  Auth:        Required, Admin role
+  Response:    DashboardStats {
+                 total_events: 12,
+                 total_users: 25,
+                 total_registrations: 45,
+                 total_revenue: 22491,
+                 events_this_month: 3,
+                 registrations_this_month: 12
+               }
+  Status Codes:
+    ✓ 200 OK - Stats retrieved
+    ✗ 403 Forbidden - Not admin
+    ✗ 401 Unauthorized - Not authenticated
+    
+  Usage in App:
+    - Called from AdminDashboardActivity on load
+    - Update KPI cards with values
+    - Refresh on pull-to-refresh (if implemented)
+
+
+  4.2 GET ALL USERS (ADMIN)
+  ─────────────────────────
+  Endpoint:    GET /users
+  Auth:        Required, Admin role
+  Query Params:
+    • role: (optional: "user" or "admin")
+    • limit: (optional, default 20)
+  Response:    UserList {
+                 users: [
+                   {
+                     id: 1,
+                     name: "John Doe",
+                     email: "john@example.com",
+                     role: "user",
+                     created_at: "2024-01-10"
+                   },
+                   ...
+                 ],
+                 total: 25
+               }
+  Status Codes:
+    ✓ 200 OK - Users retrieved
+    ✗ 403 Forbidden - Not admin
+    
+  Usage in App:
+    - Called from user management screen
+    - Display list of all registered users
+    - Filter by role (if implemented)
+
+
+  4.3 UPDATE USER (ADMIN)
+  ───────────────────────
+  Endpoint:    PATCH /users/<user_id>
+  Auth:        Required, Admin role
+  Request:     User {
+                 name: "Jane Doe",
+                 role: "admin"
+               }
+  Response:    User (updated data)
+  Status Codes:
+    ✓ 200 OK - User updated
+    ✗ 404 Not Found - User doesn't exist
+    ✗ 403 Forbidden - Not admin
+    
+  Usage in App:
+    - Called from user management/edit screen
+    - Change user role or details
+    - Refresh user list
+
+
+  4.4 DELETE USER (ADMIN)
+  ───────────────────────
+  Endpoint:    DELETE /users/<user_id>
+  Auth:        Required, Admin role
+  Response:    { message: "User deleted successfully" }
+  Status Codes:
+    ✓ 204 No Content - User deleted
+    ✗ 404 Not Found - User doesn't exist
+    ✗ 403 Forbidden - Cannot delete self/Superuser
+    
+  Usage in App:
+    - Called from user management delete
+    - Confirmation dialog shown
+    - Refresh user list
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                        REQUEST/RESPONSE EXAMPLES
+═══════════════════════════════════════════════════════════════════════════════════
+
+Example 1: Login Request
+─────────────────────────
+POST /login HTTP/1.1
+Host: 192.168.1.100:5000
+Content-Type: application/json
+Content-Length: 53
+
+{
+  "email": "test@example.com",
+  "password": "demo123"
+}
+
+Response (200 OK):
+{
+  "id": 1,
+  "name": "Demo User",
+  "email": "test@example.com",
+  "role": "user"
+}
+
+
+Example 2: Get All Events
+──────────────────────────
+GET /events?page=1&limit=10 HTTP/1.1
+Host: 192.168.1.100:5000
+Accept: application/json
+
+Response (200 OK):
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Flutter Workshop",
+      "description": "Learn Flutter development...",
+      "date": "2024-04-15",
+      "venue": "Tech Hub, Bangalore",
+      "fees": 499,
+      "total_seats": 50,
+      "available_seats": 45,
+      "registrations_count": 5
+    },
+    ...
+  ],
+  "total": 12,
+  "pages": 2
+}
+
+
+Example 3: Register for Event
+──────────────────────────────
+POST /register HTTP/1.1
+Host: 192.168.1.100:5000
+Content-Type: application/json
+Cookie: session=abc123def456
+
+{
+  "event_id": 1
+}
+
+Response (201 Created):
+{
+  "id": 10,
+  "user_id": 1,
+  "event_id": 1,
+  "registered_at": "2024-03-20T14:30:00"
+}
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                        ERROR RESPONSE FORMATS
+═══════════════════════════════════════════════════════════════════════════════════
+
+Standard Error Response:
+──────────────────────────
+{
+  "error": true,
+  "message": "Error description here",
+  "status": 400
+}
+
+Example: Invalid Credentials
+────────────────────────────
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": true,
+  "message": "Invalid email or password",
+  "status": 401
+}
+
+Example: Already Registered
+───────────────────────────
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": true,
+  "message": "You are already registered for this event",
+  "status": 409
+}
+
+Example: Event Full
+──────────────────
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": true,
+  "message": "Event has no available seats",
+  "status": 400
+}
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                      AUTHENTICATION & SESSIONS
+═══════════════════════════════════════════════════════════════════════════════════
+
+Session Management:
+  • Flask uses secure session cookies
+  • Cookie automatically included in subsequent requests
+  • OkHttp automatically manages cookies
+  • No manual token handling needed
+
+On Login:
+  1. POST /login with credentials
+  2. Server validates and creates session
+  3. Session cookie sent back in Set-Cookie header
+  4. Retrofit/OkHttp stores cookie automatically
+  5. Subsequent requests include cookie (transparent)
+  6. Session stored in SharedPreferences for offline access
+
+On Logout:
+  1. Clear SharedPreferences locally
+  2. Optional: Call POST /logout to server
+  3. User redirected to LoginActivity
+  4. Session in SharedPreferences cleared
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    RETROFIT IMPLEMENTATION DETAILS
+═══════════════════════════════════════════════════════════════════════════════════
+
+Interface Methods (ApiService.kt):
+──────────────────────────────────
+
+@POST("login")
+suspend fun login(@Body request: LoginRequest): LoginResponse
+
+@POST("register")
+suspend fun register(@Body request: RegisterRequest): RegisterResponse
+
+@GET("events")
+suspend fun getEvents(
+    @Query("page") page: Int = 1,
+    @Query("limit") limit: Int = 10
+): EventResponse
+
+@GET("event/{id}")
+suspend fun getEventDetail(@Path("id") eventId: Int): Event
+
+@POST("event")
+suspend fun createEvent(@Body request: CreateEventRequest): CreateEventResponse
+
+@PUT("event/{id}")
+suspend fun updateEvent(
+    @Path("id") eventId: Int,
+    @Body event: Event
+): Event
+
+@DELETE("event/{id}")
+suspend fun deleteEvent(@Path("id") eventId: Int): Response<Unit>
+
+@POST("register")
+suspend fun registerEvent(@Body request: RegisterEventRequest): RegisterEventResponse
+
+@GET("my-registrations")
+suspend fun getMyRegistrations(): RegistrationList
+
+@DELETE("registration/{id}")
+suspend fun cancelRegistration(@Path("id") registrationId: Int): Response<Unit>
+
+@GET("event/{id}/attendees")
+suspend fun getEventAttendees(@Path("id") eventId: Int): AttendeeList
+
+@GET("admin/stats")
+suspend fun getDashboardStats(): DashboardStats
+
+@GET("users")
+suspend fun getUsers(
+    @Query("role") role: String? = null,
+    @Query("limit") limit: Int = 20
+): UserList
+
+@PATCH("users/{id}")
+suspend fun updateUser(
+    @Path("id") userId: Int,
+    @Body user: User
+): User
+
+
+ViewModel Usage Example:
+────────────────────────
+
+class EventViewModel : ViewModel() {
+    private val apiService = RetrofitClient.apiService
+
+    fun getEvents() {
+        viewModelScope.launch {
+            try {
+                val response = apiService.getEvents()
+                events.value = response.events
+                isLoading.value = false
+            } catch (e: Exception) {
+                error.value = e.message
+                isLoading.value = false
+            }
+        }
+    }
+}
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    COMMON API INTEGRATION ISSUES & FIXES
+═══════════════════════════════════════════════════════════════════════════════════
+
+Issue 1: "Connection refused" Error
+────────────────────────────────────
+Cause: Flask server not running or wrong URL
+Fix:
+  1. Ensure Flask server is running: python app.py
+  2. Check Constants.kt BASE_URL is correct
+  3. For emulator: Use "http://10.0.2.2:5000"
+  4. For device: Use actual LAN IP (e.g., 192.168.1.100)
+
+
+Issue 2: "Timeout" Error
+────────────────────────
+Cause: Network latency or slow server
+Fix:
+  1. Check network connectivity
+  2. Verify Flask server is responsive
+  3. Increase timeouts in RetrofitClient if needed
+  4. Check Logcat for OkHttp logs
+
+
+Issue 3: "401 Unauthorized" on All Requests
+─────────────────────────────────────────────
+Cause: Session expired or not authenticated
+Fix:
+  1. Re-login with credentials
+  2. Check if session cookie is stored
+  3. Verify user role has required permissions
+
+
+Issue 4: "Invalid JSON" Error
+─────────────────────────────
+Cause: Mismatch between request/response models
+Fix:
+  1. Check model classes match server response
+  2. Update @SerializedName annotations if needed
+  3. Check API response in Logcat
+  4. Verify field names match (case-sensitive)
+
+
+Issue 5: "CORS" Error (if frontend is web-based)
+─────────────────────────────────────────────────
+Cause: Not applicable (native app doesn't have CORS)
+Note: CORS only applies to web browsers
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    TESTING API ENDPOINTS
+═══════════════════════════════════════════════════════════════════════════════════
+
+Using curl (Command Line):
+
+1. Login:
+   curl -X POST http://localhost:5000/login \
+     -H "Content-Type: application/json" \
+     -d '{"email":"test@example.com","password":"demo123"}'
+
+2. Get Events:
+   curl http://localhost:5000/events
+
+3. Register for Event:
+   curl -X POST http://localhost:5000/register \
+     -H "Content-Type: application/json" \
+     -b "session=<cookie>" \
+     -d '{"event_id":1}'
+
+
+Using Postman (API Testing Tool):
+
+1. Import API endpoints
+2. Set BASE_URL variable: {{BASE_URL}}
+3. Set up environment for development
+4. Create requests for each endpoint
+5. Manage authentication/cookies
+6. Run collections for regression testing
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    PRODUCTION DEPLOYMENT NOTES
+═══════════════════════════════════════════════════════════════════════════════════
+
+Before Production:
+  1. Update BASE_URL to production server
+  2. Use HTTPS instead of HTTP
+  3. Implement certificate pinning (optional but recommended)
+  4. Remove debug logging (set OkHttp log level to NONE)
+  5. Run ProGuard/R8 obfuscation
+  6. Test thoroughly on real devices
+  7. Monitor API performance and errors
+
+
+Recommended Production Changes:
+  • Enable HTTPS with valid certificate
+  • Implement API rate limiting
+  • Add request timeout handling
+  • Log errors to remote service
+  • Monitor API response times
+  • Set up error tracking (Sentry, Crash Analytics)
+
+
+═══════════════════════════════════════════════════════════════════════════════════

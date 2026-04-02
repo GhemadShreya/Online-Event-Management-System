@@ -1,0 +1,532 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                 ANDROID EVENT MANAGEMENT APP SCREENS                 ║
+║                         Complete UI Mockups                          ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 1: SPLASH SCREEN (2 seconds)
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│                                             │
+│              📱 EVENT MANAGEMENT             │
+│                                             │
+│                    EM                        │
+│                  (Logo)                      │
+│                                             │
+│           Initializing Application...        │
+│                                             │
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 2: LOGIN SCREEN
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│                                             │
+│                  LOGIN                      │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  📧 Email Address                   │   │
+│  │  test@example.com                   │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  🔒 Password                        │   │
+│  │  ••••••••••                         │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │       📱 LOGIN                      │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  Don't have account? Register              │
+│                                             │
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 3: REGISTRATION SCREEN
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│                                             │
+│               REGISTER                      │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  👤 Full Name                       │   │
+│  │  John Doe                           │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  📧 Email                           │   │
+│  │  john@example.com                   │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  🔒 Password                        │   │
+│  │  ••••••••••                         │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  🔒 Confirm Password                │   │
+│  │  ••••••••••                         │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │       ✅ REGISTER                   │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  Already have account? Login               │
+│                                             │
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 4: HOME SCREEN
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│  ☰ Menu        EVENT MANAGEMENT      ⚙️    │
+├─────────────────────────────────────────────┤
+│                                             │
+│   Welcome to Event Management 👋            │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  📊 Total Events                    │   │
+│  │                                     │   │
+│  │  Count: 12                          │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  ⭐ Featured Events                 │   │
+│  │                                     │   │
+│  │  Count: 6 (Latest)                  │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│                                             │
+├─────────────────────────────────────────────┤
+│ 🏠 Home    📋 Events   📝 My Reg   👤 Profile│
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 5: EVENTS LIST SCREEN
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│  ☰          BROWSE EVENTS        ⚙️         │
+├─────────────────────────────────────────────┤
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  🎉 Flutter Workshop               ║   │
+│  ║  📅 2024-04-15                      ║   │
+│  ║  📍 Tech Hub, Bangalore             ║   │
+│  ║  💰 ₹499                           ║   │
+│  ║  📄 Learn Flutter development...   ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  🚀 Web Development Bootcamp       ║   │
+│  ║  📅 2024-05-01                      ║   │
+│  ║  📍 Innovation Hub, Mumbai          ║   │
+│  ║  💰 ₹999                           ║   │
+│  ║  📄 Complete web development guide ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  🎯 Data Science Masterclass       ║   │
+│  ║  📅 2024-05-20                      ║   │
+│  ║  📍 Startup Campus, Delhi           ║   │
+│  ║  💰 ₹1499                          ║   │
+│  ║  📄 Career in Data Science...      ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+├─────────────────────────────────────────────┤
+│ 🏠 Home    📋 Events   📝 My Reg   👤 Profile│
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 6: EVENT DETAIL SCREEN
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│  ← Back          EVENT DETAILS      ⚙️      │
+├─────────────────────────────────────────────┤
+│                                             │
+│  🎉 FLUTTER WORKSHOP                        │
+│                                             │
+│  📅 Date: 2024-04-15                        │
+│                                             │
+│  📍 Venue: Tech Hub, Bangalore              │
+│                                             │
+│  💰 Fees: ₹499                             │
+│                                             │
+│  👥 Available Seats: 45/50                  │
+│                                             │
+│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│                                             │
+│  📄 DESCRIPTION                              │
+│                                             │
+│  Join us for an exciting Flutter workshop  │
+│  where you'll learn to build beautiful     │
+│  cross-platform mobile applications.       │
+│  Perfect for beginners and intermediate    │
+│  developers. Hands-on sessions included!   │
+│                                             │
+│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  ✅ Register for Event              │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  Registrations: 5 people                    │
+│                                             │
+├─────────────────────────────────────────────┤
+│ 🏠 Home    📋 Events   📝 My Reg   👤 Profile│
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 7: MY REGISTRATIONS SCREEN
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│  ☰        MY REGISTRATIONS        ⚙️        │
+├─────────────────────────────────────────────┤
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  🎉 Flutter Workshop               ║   │
+│  ║  📅 2024-04-15                      ║   │
+│  ║  📍 Tech Hub, Bangalore             ║   │
+│  ║  ✅ Registered on 2024-03-20        ║   │
+│  ║  [ Cancel Registration ]            ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  🚀 Web Development Bootcamp       ║   │
+│  ║  📅 2024-05-01                      ║   │
+│  ║  📍 Innovation Hub, Mumbai          ║   │
+│  ║  ✅ Registered on 2024-03-18        ║   │
+│  ║  [ Cancel Registration ]            ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  🎯 Data Science Masterclass       ║   │
+│  ║  📅 2024-05-20                      ║   │
+│  ║  📍 Startup Campus, Delhi           ║   │
+│  ║  ✅ Registered on 2024-03-15        ║   │
+│  ║  [ Cancel Registration ]            ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+├─────────────────────────────────────────────┤
+│ 🏠 Home    📋 Events   📝 My Reg   👤 Profile│
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 8: USER PROFILE SCREEN
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│  ☰          MY PROFILE            ⚙️        │
+├─────────────────────────────────────────────┤
+│                                             │
+│            👤 User Avatar                   │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  📋 PROFILE INFORMATION             ║   │
+│  ║                                     ║   │
+│  ║  Name: Demo User                    ║   │
+│  ║  📧 Email: test@example.com         ║   │
+│  ║  Role: User                         ║   │
+│  ║                                     ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  ✏️  Edit Profile                   │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  📊 STATISTICS                      ║   │
+│  ║                                     ║   │
+│  ║  Events Registered: 3               ║   │
+│  ║  Member Since: 2024-01-10           ║   │
+│  ║                                     ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  🚪 Logout                          │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+├─────────────────────────────────────────────┤
+│ 🏠 Home    📋 Events   📝 My Reg   👤 Profile│
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 9: ADMIN DASHBOARD SCREEN
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│  ☰        ADMIN DASHBOARD         ⚙️        │
+├─────────────────────────────────────────────┤
+│                                             │
+│  📊 DASHBOARD STATISTICS                    │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  🎉 Total Events                   ║   │
+│  ║                                     ║   │
+│  ║        12                           ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  👥 Total Users                    ║   │
+│  ║                                     ║   │
+│  ║        25                           ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  📝 Total Registrations            ║   │
+│  ║                                     ║   │
+│  ║        45                           ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ╔═════════════════════════════════════╗   │
+│  ║  💰 Total Revenue                  ║   │
+│  ║                                     ║   │
+│  ║        ₹22,491                     ║   │
+│  ╚═════════════════════════════════════╝   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  ➕ Create New Event                │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+├─────────────────────────────────────────────┤
+│ 🏠 Home    📋 Events   📝 My Reg   👤 Profile│
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 10: CREATE EVENT SCREEN (ADMIN)
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│  ← Back       CREATE EVENT         ⚙️       │
+├─────────────────────────────────────────────┤
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  📌 Event Title                     │   │
+│  │  [________________________]          │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  📄 Description                     │   │
+│  │  [________________________]          │   │
+│  │  [________________________]          │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  📅 Date (YYYY-MM-DD)              │   │
+│  │  [________________________]          │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  📍 Venue                           │   │
+│  │  [________________________]          │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  💰 Fees (₹)                        │   │
+│  │  [________________________]          │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  👥 Total Seats                     │   │
+│  │  [________________________]          │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+│  ┌─────────────────────────────────────┐   │
+│  │  ✅ CREATE EVENT                    │   │
+│  └─────────────────────────────────────┘   │
+│                                             │
+├─────────────────────────────────────────────┤
+│ 🏠 Home    📋 Events   📝 My Reg   👤 Profile│
+└─────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN 11: NAVIGATION DRAWER (SIDE MENU)
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────┐
+│                                     │
+│  👤 Demo User                       │
+│  📧 test@example.com               │
+│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   │
+│                                     │
+│  🏠 Home                            │
+│  📋 Browse Events                   │
+│  📝 My Registrations                │
+│  👤 Profile                         │
+│  ⚙️  Settings                       │
+│  ℹ️  About                          │
+│  🚪 Logout                          │
+│                                     │
+│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   │
+│                                     │
+│  [For Admin Users Only]             │
+│  📊 Admin Dashboard                 │
+│  🎉 Manage Events                   │
+│  👥 Manage Users                    │
+│  📈 Analytics                       │
+│                                     │
+└─────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+UI COMPONENTS & COLOR SCHEME
+═══════════════════════════════════════════════════════════════════════
+
+🎨 COLOR PALETTE:
+  • Primary Color: #6200EE (Purple)
+  • Primary Variant: #3700B3 (Dark Purple)
+  • Secondary Color: #03DAC6 (Cyan)
+  • Background: #FFFFFF (White)
+  • Surface: #FFFFFF (White)
+  • Text Primary: #000000 (Black)
+
+📱 COMPONENT STYLES:
+  • Buttons: Material Design with ripple effect
+  • Cards: Rounded corners (8dp radius), elevation shadow
+  • EditText: Border with hint text inside
+  • RecyclerView: Card items with smooth scroll
+  • Bottom Navigation: 4 tabs with icons
+
+💫 ANIMATIONS:
+  • Fragment transitions: Smooth fade-in/out
+  • Button clicks: Ripple effect
+  • List items: Slide animation on load
+  • Navigation: Smooth tab switching
+
+
+═══════════════════════════════════════════════════════════════════════
+SCREEN FLOW & NAVIGATION
+═══════════════════════════════════════════════════════════════════════
+
+Splash Screen (2 sec)
+    ↓
+    └─→ Check if logged in
+        ├─→ YES: Go to Home Screen
+        └─→ NO: Go to Login Screen
+
+Login Screen
+    ├─→ Valid login → Home Screen
+    ├─→ No account? → Registration Screen
+    └─→ Registration Screen → Back to Login
+
+Home Screen (Main Hub)
+    ├─→ 🏠 Home: Dashboard with stats
+    ├─→ 📋 Events: Browse all events
+    │   └─→ Click event → Event Detail
+    │       └─→ Register → My Registrations
+    ├─→ 📝 Registrations: My registered events
+    │   └─→ Cancel registration
+    └─→ 👤 Profile: User info & logout
+        └─→ Edit profile
+
+Admin Menu (if logged in as admin):
+    ├─→ Admin Dashboard: Overview stats
+    │   └─→ Create Event
+    ├─→ Manage Events: Edit/Delete events
+    ├─→ Manage Users: Edit/Delete users
+    └─→ Analytics: Event & User statistics
+
+
+═══════════════════════════════════════════════════════════════════════
+APP FEATURES SUMMARY
+═══════════════════════════════════════════════════════════════════════
+
+✅ USER FEATURES:
+  • Secure login & registration
+  • Browse all events with details
+  • Register for multiple events
+  • View my registrations
+  • Cancel event registrations
+  • Edit user profile
+  • Logout functionality
+
+✅ ADMIN FEATURES:
+  • Dashboard with KPIs
+  • Create new events
+  • Edit existing events
+  • Delete events
+  • Manage all users
+  • View event attendees
+  • View analytics & statistics
+  • Track revenue
+
+✅ TECHNICAL FEATURES:
+  • MVVM Architecture
+  • Retrofit API Integration
+  • Encrypted SharedPreferences
+  • Bottom Navigation
+  • Material Design UI
+  • Coroutine async operations
+  • LiveData reactive updates
+
+
+═══════════════════════════════════════════════════════════════════════
+RESPONSIVE DESIGN
+═══════════════════════════════════════════════════════════════════════
+
+Device Support:
+  ✓ Min SDK 24 (Android 7.0)
+  ✓ Target SDK 34 (Android 14)
+  ✓ Phone sizes: 5.0" to 6.5"
+  ✓ Tablet friendly layouts
+  ✓ Portrait & Landscape modes
+
+Screen Orientation:
+  ✓ Portrait mode (Primary)
+  ✓ Landscape mode (Supported)
+  ✓ Smooth transitions
+  ✓ State preservation
+
+
+═══════════════════════════════════════════════════════════════════════
+BACKEND API INTEGRATION
+═══════════════════════════════════════════════════════════════════════
+
+Connected Endpoints:
+  ✓ POST /login - User authentication
+  ✓ POST /register - User registration
+  ✓ GET /events - Browse events
+  ✓ GET /event/{id} - Event details
+  ✓ POST /register_event - Register for event
+  ✓ GET /my_registrations - User registrations
+  ✓ POST /create_event - Create event (admin)
+  ✓ PUT /edit_event/{id} - Edit event (admin)
+  ✓ DELETE /event/{id} - Delete event (admin)
+  ✓ GET /admin/stats - Admin statistics
+
+Base URL: http://192.168.1.100:5000
+(Update in Constants.kt with your server IP)
+
+
+═══════════════════════════════════════════════════════════════════════
+TEST CREDENTIALS
+═══════════════════════════════════════════════════════════════════════
+
+Regular User:
+  Email: test@example.com
+  Password: demo123
+
+Admin User:
+  Email: admin@example.com
+  Password: admin123
+
+═══════════════════════════════════════════════════════════════════════

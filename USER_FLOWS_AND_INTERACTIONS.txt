@@ -1,0 +1,588 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║         ANDROID EVENT MANAGEMENT APP - USER FLOWS & INTERACTION GUIDE        ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                          COMPLETE USER JOURNEY MAP
+═══════════════════════════════════════════════════════════════════════════════════
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                            APP STARTUP FLOW                                      │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+                                   [APP START]
+                                        ↓
+                          [SPLASH SCREEN - 2 seconds]
+                          (Shows EM LOGO + Loading bar)
+                                        ↓
+                    ┌───────────────────┴───────────────────┐
+                    ↓                                       ↓
+         [Check Session Stored?]                   [NO - Clear session]
+                    ↓
+          (SharedPreferences)
+                    ↓
+            ┌───────┴───────┐
+            ↓               ↓
+        [YES]           [NO]
+          ↓               ↓
+    [GO TO HOME]      [GO TO LOGIN]
+    (MainActivity)    (LoginActivity)
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                       AUTHENTICATION FLOW (New Users)
+═══════════════════════════════════════════════════════════════════════════════════
+
+                              [LOGIN SCREEN]
+                                    ↓
+                    ┌─────────────────┴──────────────────┐
+                    ↓                                    ↓
+            [User has account]                   [New User?]
+                    ↓                                    ↓
+            [Enter Email & Password]           [REGISTER LINK]
+                    ↓                                    ↓
+            ┌─────────────────┐              [REGISTRATION SCREEN]
+            ↓                 ↓                       ↓
+        [Validate]      [Invalid]           [Fill Form]
+            ↓               ↓                • Name
+        [OK]        [Show Error Message]    • Email
+            ↓        [Clear password field]  • Password
+        [Send GET /authenticate]            • Confirm
+        [to Flask API]                              ↓
+            ↓                                   [Validate]
+        ┌───────────────────┐                     ↓
+        ↓                   ↓                  [Success]
+    [Success]          [Failure]                   ↓
+        ↓               ↓                  [POST /register]
+    [Save Session]  [Show Error]          [to Flask API]
+    [to Device]     "Invalid             ↓
+    (SharedPreferences) credentials"  [User Created]
+        ↓                                    ↓
+    [Navigate to                      [Auto-Login]
+     MainActivity]                         ↓
+                                    [Save Session]
+                                          ↓
+                                    [Navigate to Home]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                         HOME SCREEN INTERACTION FLOW
+═══════════════════════════════════════════════════════════════════════════════════
+
+                            [MAIN ACTIVITY LOADED]
+                                      ↓
+                      [Display HomeFragment with Stats]
+                                      ↓
+                    ┌─────────────────┬─────────────────┐
+                    ↓                 ↓                 ↓
+            [Tap HOME tab]     [Tap EVENTS tab]  [Tap other tabs]
+            (Already here)            ↓              ↓
+                ↓             [EventsFragment]  [Navigate to
+            [Show Stats]       displayed]         Fragment]
+        • Total Events: 12              ↓
+        • Featured: 6          [RecyclerView]
+        • Total Users: 25      [Shows all events]
+                ↓                       
+        [Click on any               
+         bottom nav tab]              
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    BROWSE & REGISTER FOR EVENTS FLOW
+═══════════════════════════════════════════════════════════════════════════════════
+
+                      [MAIN ACTIVITY - EVENTS TAB]
+                              ↓
+                    [RecyclerView shows events list]
+                     • Flutter Workshop
+                     • Web Dev Bootcamp
+                     • Data Science Masterclass
+                              ↓
+                    ┌─────────────────────────┐
+                    ↓                         ↓
+            [Tap on Event Card]     [Scroll for more]
+                    ↓                         ↓
+            [Launch EventDetailActivity]  [Load more]
+                    ↓                         ↓
+          [Display Event Details]    [Continue browsing]
+          • Full title
+          • Date & Time
+          • Venue/Location
+          • Registration fee
+          • Available seats (progress bar)
+          • Full description
+          • Registration count
+                    ↓
+            [Tap "REGISTER" button]
+                    ↓
+        [Call POST /register-event]
+                    ↓
+        ┌───────────────────────────┐
+        ↓                           ↓
+    [Success]                  [Failure]
+        ↓                           ↓
+    [Show Toast]           [Show Error Dialog]
+    "Registered                "Registration
+     successfully!"            failed. Try again"
+        ↓                           ↓
+    [Navigate back]        [Stay on screen]
+    [to EventsFragment]     [Show Retry button]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    VIEW MY REGISTRATIONS FLOW
+═══════════════════════════════════════════════════════════════════════════════════
+
+                    [MAIN ACTIVITY - REGISTRATIONS TAB]
+                              ↓
+                  [Load RegistrationsFragment]
+                              ↓
+            [GET /my-registrations API call]
+                              ↓
+        ┌─────────────────────────────────────┐
+        ↓                                     ↓
+    [Success]                          [Error/Empty]
+        ↓                                     ↓
+    [Display list of               [Show "No registrations yet"]
+     registered events]                      ↓
+    • Flutter Workshop         [Show prompt to browse]
+    • Web Dev Bootcamp        [Browse Events button]
+    • Data Science Class
+              ↓
+        [Each item shows:
+        • Event name
+        • Registration date
+        • Event date
+        • Location
+        • Fee
+        • CANCEL button]
+              ↓
+        ┌─────────────────┐
+        ↓                 ↓
+    [Tap Event]    [Tap CANCEL]
+        ↓                 ↓
+    [Show Details]  [Confirm Dialog]
+    [Option to         "Cancel registration?"
+     Cancel]              ↓
+                    ┌─────────────────┐
+                    ↓                 ↓
+                [YES]           [NO]
+                    ↓               ↓
+            [DELETE request]  [Stay on screen]
+                    ↓
+            [Success/Failure
+             notification]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                      USER PROFILE FLOW
+═══════════════════════════════════════════════════════════════════════════════════
+
+                      [MAIN ACTIVITY - PROFILE TAB]
+                              ↓
+                    [Load ProfileFragment]
+                              ↓
+            [Display user information]
+            • Name: Demo User
+            • Email: test@example.com
+            • Role: User / Admin
+            • Member Since: Jan 10, 2024
+            • Stats:
+              - Events Registered: 3
+              - Total Spent: ₹2,997
+              - Favorite Category: Technology
+                              ↓
+                ┌──────────────┬──────────────┐
+                ↓              ↓              ↓
+            [Edit Profile]  [Logout]   [Navigation]
+                ↓              ↓              ↓
+            [ProfileActivity] [Confirmation] [Drawer Menu]
+            [Change Name,    Dialog:        • Profile
+             Email, etc.]     "Logout?"      • Home
+                ↓              ↓              • Events
+            [PATCH /user]  ┌───┴────┐        • Admin
+                ↓          ↓         ↓        (if admin)
+            [Update      [YES]    [NO]        • Settings
+             Success]      ↓        ↓
+                          [Clear   [Close
+                          Session] Dialog]
+                          [DELETE    ↓
+                          stored    [Return to
+                          data]     Profile]
+                          ↓
+                        [Navigate to
+                         LoginActivity]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    ADMIN DASHBOARD FLOW
+═══════════════════════════════════════════════════════════════════════════════════
+
+[Only accessible if user.role == "admin"]
+
+                [Access via Drawer Menu or Admin Section]
+                              ↓
+                  [AdminDashboardActivity]
+                              ↓
+            [GET /dashboard-stats API call]
+                              ↓
+            [Display KPI Cards]
+            • Total Events: 12
+            • Total Users: 25
+            • Total Registrations: 45
+            • Total Revenue: ₹22,491
+                              ↓
+                ┌─────────────────────────┐
+                ↓                         ↓
+        [Tap CREATE EVENT]      [Tap Management]
+        [Button]                [Options in Drawer]
+                ↓                         ↓
+        [CreateEventActivity]   [Manage Events,
+         Form]                   Users, etc.]
+              ↓                           ↓
+        [Fill Form]             [Launch respective
+        • Title                  Activities]
+        • Description
+        • Date
+        • Venue
+        • Fees
+        • Seats
+              ↓
+        [Validate Form]
+              ↓
+        [POST /create-event]
+              ↓
+        ┌──────────────────┐
+        ↓                  ↓
+    [Success]        [Failure]
+        ↓                  ↓
+    [Toast]         [Error message]
+    "Event           [User can retry]
+     Created"
+        ↓
+    [Navigate back
+     to Dashboard]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                      ERROR HANDLING FLOWS
+═══════════════════════════════════════════════════════════════════════════════════
+
+Network Error Scenario:
+  [API Call] → [No Internet]
+              ↓
+      [Catch Network Exception]
+              ↓
+    [Show Error Dialog]
+    "Network error. Check connection."
+              ↓
+         [Retry Button]
+              ↓
+      [Retry API Call]
+
+
+API Response Error Scenario:
+  [API Call] → [Server returns 400/500]
+                        ↓
+        [Handle HTTP Exception]
+                        ↓
+        ┌──────────────────────────┐
+        ↓                          ↓
+    [400 Bad Request]      [500 Server Error]
+        ↓                          ↓
+    [Show user-friendly] [Show "Try again later"]
+    [error message]
+        ↓                          ↓
+    [Highlight invalid]   [Log error]
+    [fields]              [Show Retry button]
+
+
+Session Timeout:
+  [User LoggedOut from backend]
+              ↓
+    [API returns 401 Unauthorized]
+              ↓
+    [ViewModel detects error]
+              ↓
+    [Clear SharedPreferences]
+              ↓
+    [Navigate to LoginActivity]
+              ↓
+    [Show "Session expired" message]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                      BACKGROUND OPERATIONS
+═══════════════════════════════════════════════════════════════════════════════════
+
+Coroutine Lifecycle:
+  [ViewModel Init]
+           ↓
+  [Launch viewModelScope.launch]
+           ↓
+  [withContext(Dispatchers.IO)]
+           ↓
+  [Make API call (blocking)]
+           ↓
+  [withContext(Dispatchers.Main)]
+           ↓
+  [Update LiveData]
+           ↓
+  [Fragment observes changes]
+           ↓
+  [Update UI]
+           ↓
+  [If user navigates away]
+           ↓
+  [Coroutine auto-cancelled]
+           ↓
+  [No memory leaks]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    PERSISTENT DATA STORAGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+On Successful Login:
+  [Store in SharedPreferences]
+  • user_id: 1
+  • user_name: "John Doe"
+  • user_email: "john@example.com"
+  • user_role: "user" or "admin"
+  • auth_token: "jwt_token_here"
+  • is_logged_in: true
+  • last_login_time: timestamp
+
+On Logout:
+  [Clear all SharedPreferences]
+  [Return to LoginActivity]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    STATE MANAGEMENT & LIFECYCLE
+═══════════════════════════════════════════════════════════════════════════════════
+
+Fragment Lifecycle Hooks:
+  onCreate() → onCreateView() → onViewCreated() → onResume()
+        ↓
+    Initialize ViewModel & Observers
+        ↓
+    Fetch data on first load only
+        ↓
+    Observe LiveData for changes
+        ↓
+    Update UI reactively
+
+
+ViewModel Scope:
+  Created: When Activity/Fragment created
+  Updated: During configuration changes (screen rotation)
+  Preserved: Survives Fragment/Activity recreation
+  Destroyed: When Activity/Fragment destroyed
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    CONFIGURATION CHANGES HANDLING
+═══════════════════════════════════════════════════════════════════════════════════
+
+Screen Rotation (Device Configuration Change):
+  [Activity receives onDestroy()]
+           ↓
+  [ViewModel persists data in LiveData]
+           ↓
+  [Fragment recreated with new layout]
+           ↓
+  [View Model REUSED (not recreated)]
+           ↓
+  [Fragment reconnects to ViewModel]
+           ↓
+  [Observers resume listening]
+           ↓
+  [UI restored with saved state]
+           ↓
+  [No network call needed - data cached]
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    PERMISSION HANDLING
+═══════════════════════════════════════════════════════════════════════════════════
+
+Required Permissions (AndroidManifest.xml):
+  • INTERNET - Required for API calls
+  • ACCESS_NETWORK_STATE - Check network availability
+  • VIBRATE - Optional (for notifications)
+
+Runtime Permissions:
+  In this app: Not required
+  (No camera, location, calendar permissions needed)
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    TESTING CREDENTIALS
+═══════════════════════════════════════════════════════════════════════════════════
+
+Test User Account:
+  Email:    test@example.com
+  Password: demo123
+  Role:     User
+  Status:   Regular member
+
+Admin Account:
+  Email:    admin@example.com
+  Password: admin123
+  Role:     Admin
+  Status:   Administrator with full access
+
+Test Events (Created automatically):
+  1. Flutter Workshop - ₹499, April 15, 2024
+  2. Web Dev Bootcamp - ₹999, May 1, 2024
+  3. Data Science Masterclass - ₹1,499, May 20, 2024
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    ACCESSIBILITY FEATURES
+═══════════════════════════════════════════════════════════════════════════════════
+
+✓ Descriptive Content Descriptions on Icons
+✓ Sufficient Color Contrast (WCAG AA)
+✓ Large Touch Targets (min 48dp)
+✓ Clear Text Labels
+✓ Readable Font Sizes (min 14sp body text)
+✓ Logical Tab Order
+✓ Error Messages in Plain Language
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    PERFORMANCE OPTIMIZATION
+═══════════════════════════════════════════════════════════════════════════════════
+
+RecyclerView:
+  ✓ ViewHolder pattern
+  ✓ DiffUtil for efficient updates
+  ✓ Item animations
+  ✓ Smooth scrolling
+
+Network Requests:
+  ✓ Connection timeout: 30 seconds
+  ✓ Read timeout: 30 seconds
+  ✓ Write timeout: 30 seconds
+  ✓ Request batching where possible
+
+Memory Management:
+  ✓ ViewModels with scoped coroutines
+  ✓ Automatic cleanup on Fragment destroy
+  ✓ No memory leaks from listeners
+  ✓ Proper resource disposal
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    OFFLINE/ONLINE STATE HANDLING
+═══════════════════════════════════════════════════════════════════════════════════
+
+Online State:
+  ✓ API calls enabled
+  ✓ Data fetched from remote server
+  ✓ Updates reflected in real-time
+
+Offline State:
+  ✓ Show error message to user
+  ✓ Suggest "Try again" or "Check connection"
+  ✓ Display cached data if available
+  ✓ Disable network-dependent features
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    FEATURE AVAILABILITY BY USER ROLE
+═══════════════════════════════════════════════════════════════════════════════════
+
+Regular User:
+  ✓ View events
+  ✓ Register for events
+  ✓ View my registrations
+  ✓ Cancel registrations
+  ✓ Edit profile
+  ✗ Create/edit events
+  ✗ Manage users
+  ✗ View analytics
+
+Admin User:
+  ✓ ALL Regular User features
+  ✓ Create events
+  ✓ Edit/delete events
+  ✓ Manage users
+  ✓ View analytics dashboard
+  ✓ View all registrations
+  ✓ View revenue stats
+  ✓ Approve/reject registrations (if implemented)
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    GRADLE BUILD CONFIGURATION
+═══════════════════════════════════════════════════════════════════════════════════
+
+Build Variants:
+  Debug Build:
+    ✓ Logging enabled
+    ✓ Debuggable
+    ✓ Development API URL
+    ✓ Slower performance (expected)
+
+  Release Build:
+    ✓ Code obfuscation (ProGuard)
+    ✓ Not debuggable
+    ✓ Production API URL
+    ✓ Optimized performance
+
+Compilation:
+  Target SDK: 34 (Android 14)
+  Min SDK: 24 (Android 7.0)
+  Java Version: 11
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    DEBUGGING & LOGGING
+═══════════════════════════════════════════════════════════════════════════════════
+
+Network Logging:
+  • OkHttp HttpLoggingInterceptor
+  • Logs all requests/responses in Logcat
+  • Headers and body visible
+  • Helpful for debugging API issues
+
+App Logging:
+  • Use Log.d(), Log.e() for debugging
+  • Enable in Logcat filter
+  • Track API calls
+  • Monitor LiveData updates
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+                    SECURITY FEATURES
+═══════════════════════════════════════════════════════════════════════════════════
+
+SharedPreferences Security:
+  ✓ EncryptedSharedPreferences (uses AndroidKeyStore)
+  ✓ Credentials encrypted at rest
+  ✓ Users cannot access raw data
+  ✓ MasterKey auto-managed
+
+Session Management:
+  ✓ Auth token stored securely
+  ✓ Automatically cleared on logout
+  ✓ Auto-logout on token expiry
+  ✓ No tokens in logs
+
+Network Security:
+  ✓ HTTPS for production (can add certificate pinning)
+  ✓ Timeout protection against slow attacks
+  ✓ Request validation
+
+Code Protection:
+  ✓ ProGuard obfuscation in release builds
+  ✓ Prevents reverse engineering
+  ✓ Removes debug symbols
+
+
+═══════════════════════════════════════════════════════════════════════════════════

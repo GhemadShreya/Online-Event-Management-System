@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            android:elevation="4dp"
+            android:layout_marginBottom="20dp" />
+        
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Create Event"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="20dp" />
+        
+        <EditText
+            android:id="@+id/title_input"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Event Title"
+            android:padding="10dp"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/ic_edit_text_background" />
+        
+        <EditText
+            android:id="@+id/description_input"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:hint="Event Description"
+            android:padding="10dp"
+            android:layout_marginBottom="15dp"
+            android:gravity="top"
+            android:background="@drawable/ic_edit_text_background" />
+        
+        <EditText
+            android:id="@+id/date_input"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Date (YYYY-MM-DD)"
+            android:padding="10dp"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/ic_edit_text_background" />
+        
+        <EditText
+            android:id="@+id/venue_input"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Venue"
+            android:padding="10dp"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/ic_edit_text_background" />
+        
+        <EditText
+            android:id="@+id/fees_input"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Fees (₹)"
+            android:inputType="numberDecimal"
+            android:padding="10dp"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/ic_edit_text_background" />
+        
+        <EditText
+            android:id="@+id/seats_input"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Total Seats"
+            android:inputType="number"
+            android:padding="10dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/ic_edit_text_background" />
+        
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+        
+        <TextView
+            android:id="@+id/error_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/holo_red_dark"
+            android:visibility="gone"
+            android:layout_marginBottom="15dp" />
+        
+        <TextView
+            android:id="@+id/success_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/holo_green_dark"
+            android:visibility="gone"
+            android:layout_marginBottom="15dp" />
+        
+        <Button
+            android:id="@+id/create_event_button"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Create Event"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+        
+    </LinearLayout>
+    
+</ScrollView>
